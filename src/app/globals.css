@@ -1,0 +1,602 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Recur — institutional document system
+   Everything the app shows is a document: an instruction sheet,
+   a rule receipt, a ledger. Same frame, same stub, same rules.
+   ============================================================ */
+
+:root {
+  --paper: #faf8f3;
+  --sheet: #efebe1;
+  --card: #fdfcf8;
+  --ink: #1a1a18;
+  --ink-soft: #6b6862;
+  --rule: #e2ddd2;
+  --accent: #1f4d3d;
+  --accent-deep: #14342a;
+  --warn: #8a4b2a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--sheet);
+  color: var(--ink);
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--ink);
+}
+
+.font-mono {
+  font-family: "Space Mono", monospace;
+}
+
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: #a8a39b;
+}
+
+/* ---------- Frame: the navy/green border and cream sheet ---------- */
+
+.frame {
+  background: var(--sheet);
+  padding: 0;
+  min-height: 100vh;
+}
+
+.sheet {
+  position: relative;
+  background: var(--sheet);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Registration guides, as on a printed proof */
+.guide-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11%;
+  width: 1px;
+  background: rgba(31, 77, 61, 0.16);
+  pointer-events: none;
+}
+
+.guide-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7.5%;
+  height: 1px;
+  background: rgba(31, 77, 61, 0.16);
+  pointer-events: none;
+}
+
+/* ---------- Wordmark: oversized display type behind the content ---------- */
+
+.wordmark {
+  position: absolute;
+  top: 1.5rem;
+  left: -0.5rem;
+  right: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--accent);
+  line-height: 0.8;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.14;
+}
+
+.wordmark-a,
+.wordmark-c {
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(64px, 13vw, 150px);
+  letter-spacing: -0.02em;
+  padding-left: 14px;
+}
+
+.wordmark-b {
+  font-weight: 900;
+  font-size: clamp(72px, 15vw, 172px);
+  letter-spacing: -0.03em;
+  padding-left: 14px;
+}
+
+/* ---------- Document card: the ticket/receipt object ---------- */
+
+.doc {
+  position: relative;
+  background: var(--card);
+  box-shadow: 0 18px 40px rgba(16, 31, 26, 0.18);
+}
+
+.doc-shadow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 77, 61, 0.16);
+  transform: translate(-12px, 14px);
+  z-index: -1;
+}
+
+.stub {
+  position: relative;
+  background: var(--accent);
+  color: var(--paper);
+  padding: 22px 26px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.stub-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--paper);
+}
+
+.stub-sub {
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(250, 248, 243, 0.72);
+}
+
+/* The punched notch on the stub edge */
+.notch {
+  position: absolute;
+  right: -11px;
+  bottom: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sheet);
+}
+
+.doc-body {
+  padding: 26px;
+}
+
+/* ---------- Fields ---------- */
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.field-label svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+.field-value {
+  margin-top: 9px;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.field-value-sm {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+.field-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Rules and dividers ---------- */
+
+.dash {
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rule) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* ---------- Permanence notice ---------- */
+
+.permanent {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  color: var(--warn);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.permanent svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+/* ---------- Controls ---------- */
+
+.label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--ink);
+  font-family: "Space Mono", monospace;
+  font-size: 14px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  background: var(--accent);
+  color: var(--paper);
+  border: none;
+  cursor: pointer;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--rule);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  background: rgba(31, 77, 61, 0.06);
+}
+
+.btn-inline {
+  width: auto;
+  display: inline-block;
+  padding: 9px 18px;
+}
+
+/* ---------- Small caps caption ---------- */
+
+.caption {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+/* ---------- Printing a receipt ----------
+   A receipt is a document people keep. When printed, drop the frame, the
+   wordmark and every control, and put the receipt alone on the page. */
+
+@media print {
+  .frame {
+    background: #fff;
+    padding: 0;
+  }
+
+  .sheet {
+    background: #fff;
+    min-height: auto;
+  }
+
+  .wordmark,
+  .guide-v,
+  .guide-h,
+  .btn,
+  button {
+    display: none !important;
+  }
+
+  .doc {
+    box-shadow: none;
+    border: 1px solid var(--rule);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .doc-shadow::before {
+    display: none;
+  }
+
+  .stub {
+    /* Keep the green bar when the browser is asked to print backgrounds. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ============================================================
+   Motion
+   Restrained on purpose: this is paperwork, and paperwork should
+   settle onto the page rather than fly around it. Everything here
+   is short, eased, and disabled outright for anyone who asks.
+   ============================================================ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Applied to a screen's content: the sheet settles as it arrives. */
+.screen-enter {
+  animation: rise 0.42s cubic-bezier(0.22, 0.68, 0.36, 1) both;
+}
+
+/* Documents arrive just after the screen, and in sequence. */
+.doc-enter {
+  animation: rise 0.5s cubic-bezier(0.22, 0.68, 0.36, 1) both;
+  animation-delay: 0.06s;
+}
+
+.stagger > * {
+  animation: rise 0.5s cubic-bezier(0.22, 0.68, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.16s; }
+.stagger > *:nth-child(4) { animation-delay: 0.22s; }
+.stagger > *:nth-child(5) { animation-delay: 0.28s; }
+.stagger > *:nth-child(6) { animation-delay: 0.34s; }
+
+/* Revealed as it scrolls into view (see the Reveal component). */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0.68, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.68, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Controls ---------- */
+
+.btn {
+  transition:
+    background 0.2s ease,
+    transform 0.12s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  box-shadow: 0 6px 18px rgba(31, 77, 61, 0.18);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.input {
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 3px rgba(31, 77, 61, 0.1);
+}
+
+/* A document lifts very slightly under the pointer — enough to feel
+   like an object, not enough to look like a card in a game. */
+.doc {
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.doc:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 50px rgba(16, 31, 26, 0.22);
+}
+
+a {
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+/* The barcode draws itself once, as if printing. */
+@keyframes print-bar {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.barcode-print > span {
+  transform-origin: bottom;
+  animation: print-bar 0.4s ease-out both;
+}
+
+/* ---------- Respect the reader ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .doc:hover {
+    transform: none;
+  }
+}
+
+/* Printed receipts must never carry motion or hover states. */
+@media print {
+  .screen-enter,
+  .doc-enter,
+  .stagger > *,
+  .barcode-print > span {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .doc:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* ---------- FAQ ---------- */
+
+.faq-item {
+  border-bottom: 1px dashed var(--rule);
+}
+
+.faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item > summary:hover {
+  color: var(--accent);
+}
+
+/* A plain +/− rather than a disclosure arrow, to match the paperwork. */
+.faq-item > summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-family: "Space Mono", monospace;
+  font-size: 18px;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] > summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 0 22px;
+  max-width: 60ch;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--ink-soft);
+  animation: fade 0.28s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer {
+    animation: none;
+  }
+}
