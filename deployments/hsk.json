@@ -1,0 +1,11 @@
+{
+  "contract": "RecurRegistry",
+  "address": "0xc159221Ec5F9786604f0975a5cFEfe64268ca808",
+  "network": "hsk",
+  "chainId": 133,
+  "deployer": "0x7163F48057AA7b88237709bDAF42CAD51e06A24d",
+  "minPeriodSeconds": 120,
+  "txHash": "0x10aa1f0154f0a5292f7b69c1dfaf0ffe2704aff1661dcb3755d5b4ee967e2c37",
+  "blockNumber": 32319382,
+  "timestamp": "2026-08-27T10:10:21.045Z"
+}

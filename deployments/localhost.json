@@ -1,0 +1,10 @@
+{
+  "contract": "RecurRegistry",
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "network": "localhost",
+  "chainId": 31337,
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "txHash": "0x577ac4e207ae34c286eaeeb66d2615afe26155ec0a8e4ce50ef840f4d0909df4",
+  "blockNumber": 1,
+  "timestamp": "2026-08-27T06:57:25.754Z"
+}
