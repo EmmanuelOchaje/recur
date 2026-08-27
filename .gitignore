@@ -1,0 +1,25 @@
+node_modules/
+.env
+.env.local
+dist/
+build/
+hardhat/
+.hardhat
+.next/
+out/
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local env variants
+.env*.local
+.env.production
+
+# Build/test artefacts
+hardhat/artifacts/
+hardhat/cache/
+*.tsbuildinfo
+next-env.d.ts
