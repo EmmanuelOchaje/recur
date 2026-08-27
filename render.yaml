@@ -1,0 +1,83 @@
+# Render blueprint.
+#
+# Two services, because Recur genuinely needs two things: a web app, and a
+# process that never stops. The keeper is not a nicety — a blockchain has no
+# timers, so if nothing calls execute(), no payment is ever made.
+#
+# Deploy: push this file, then in Render choose New → Blueprint and point it
+# at the repository. Secrets are marked sync:false and must be set in the
+# dashboard; they are never committed here.
+
+services:
+  # ---------------------------------------------------------------
+  # The app: landing page, instruction, review, register.
+  # ---------------------------------------------------------------
+  - type: web
+    name: recur-web
+    runtime: node
+    plan: starter # free spins down when idle, which is fine for a demo
+    # --include=dev is required: Render sets NODE_ENV=production, which makes
+    # npm skip devDependencies — and typescript, tailwind and postcss all live
+    # there, so the build would fail without it.
+    buildCommand: npm ci --legacy-peer-deps --include=dev && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+
+      # Parsing. Without a key the deterministic offline reader is used,
+      # and the app says so plainly on screen.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: RECUR_OFFLINE_PARSER
+        value: ""
+
+      # Chain. These are public by nature — they end up in the browser.
+      - key: NEXT_PUBLIC_CHAIN_ID
+        value: "133"
+      - key: NEXT_PUBLIC_RPC_URL
+        value: https://testnet.hsk.xyz
+      - key: NEXT_PUBLIC_CONTRACT_ADDRESS
+        value: "0xc159221Ec5F9786604f0975a5cFEfe64268ca808"
+      - key: NEXT_PUBLIC_STABLECOIN_ADDRESS
+        value: "0x84E23CB9482698AbA5D542f2405923bD9cD0b42e"
+
+  # ---------------------------------------------------------------
+  # The keeper: settles rules that have fallen due.
+  #
+  # It holds no authority — execute() is permissionless, so this process
+  # can only ask the contract to do what a signed rule already permits.
+  # But it does hold a funded key to pay gas, so treat it accordingly.
+  #
+  # Note: background workers are a paid feature on Render. If you are on
+  # the free tier, run the keeper elsewhere (`npm run keeper` on any box)
+  # or the register will fill with rules that never settle.
+  # ---------------------------------------------------------------
+  - type: worker
+    name: recur-keeper
+    runtime: node
+    plan: starter
+    # Same reason as the web service: tsx runs the keeper and is a devDependency.
+    buildCommand: npm ci --legacy-peer-deps --include=dev
+    startCommand: npm run keeper
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+
+      # A funded 32-byte key. Use a throwaway; never a wallet with real funds.
+      - key: DEPLOYER_PRIVATE_KEY
+        sync: false
+
+      - key: HSK_RPC_URL
+        value: https://testnet.hsk.xyz
+      - key: NEXT_PUBLIC_CHAIN_ID
+        value: "133"
+      - key: NEXT_PUBLIC_CONTRACT_ADDRESS
+        value: "0xc159221Ec5F9786604f0975a5cFEfe64268ca808"
+      - key: NEXT_PUBLIC_STABLECOIN_ADDRESS
+        value: "0x84E23CB9482698AbA5D542f2405923bD9cD0b42e"
+
+      # How often to sweep for due rules.
+      - key: KEEPER_INTERVAL_MS
+        value: "15000"

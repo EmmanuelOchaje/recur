@@ -11,7 +11,8 @@
     "contract:compile": "hardhat compile",
     "contract:deploy": "hardhat run scripts/deploy.ts --network hsk",
     "contract:deploy:local": "hardhat run scripts/deploy.ts --network localhost",
-    "abi": "node scripts/gen-abi.js"
+    "abi": "node scripts/gen-abi.js",
+    "keeper": "tsx scripts/executor.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.24.0",
