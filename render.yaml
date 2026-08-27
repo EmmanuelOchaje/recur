@@ -32,12 +32,20 @@ services:
       - key: NODE_VERSION
         value: "22"
 
-      # Parsing. Without a key the deterministic offline reader is used,
-      # and the app says so plainly on screen.
+      # Parsing.
+      #
+      # RECUR_OFFLINE_PARSER=1 forces the deterministic offline reader, which
+      # needs no API key and no billing. It is the default here because a key
+      # on an unfunded account fails at request time, not at deploy time — the
+      # app comes up looking healthy and then every instruction errors.
+      #
+      # To use the real model instead: set a funded ANTHROPIC_API_KEY below and
+      # change this to "". The app shows on screen which reader is live, so the
+      # two can never be confused.
+      - key: RECUR_OFFLINE_PARSER
+        value: "1"
       - key: ANTHROPIC_API_KEY
         sync: false
-      - key: RECUR_OFFLINE_PARSER
-        value: ""
 
       # Chain. These are public by nature — they end up in the browser.
       - key: NEXT_PUBLIC_CHAIN_ID
